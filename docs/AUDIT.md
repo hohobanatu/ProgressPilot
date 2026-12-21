@@ -36,13 +36,26 @@ Priority considers impact, effort, and regression risk. All five are implemented
 | 4 | JSONL batch command with per-record isolation | High | Medium | Low | Implemented: `batch --input` |
 | 5 | Incremental API with snapshots, limits, and batch parity | High | Medium | Medium | Implemented: `IncrementalAnalyzer`; shared-engine regression suite |
 
-Higher-risk extensions remain deferred: concurrent wait unions, noisy-loop heuristics, and a multi-workspace schema. They require contract decisions rather than safe additive changes.
+The first-round higher-risk items are now handled as separate additive primitives where safe: scoped isolation, noisy-loop heuristics, OpenTelemetry-shaped logs, streaming JSONL, and wait-union/unknown-time handling. A full concurrent event analyzer and a multi-workspace schema remain deferred.
+
+## Second enhancement round
+
+| Priority | Enhancement | Impact | Effort | Risk | Status |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Streaming JSONL with byte-bounded lines | High | Medium | Low | Implemented: `stream-batch --input` |
+| 2 | Task/generation/workspace/actor scoped isolation | High | Medium | Medium | Implemented: `analyzeScopes()` |
+| 3 | OpenTelemetry-shaped deterministic log export | High | Medium | Low | Implemented: `toOtelLogs()` |
+| 4 | Wait interval unions with explicit unknown time | High | Medium | Medium | Implemented: `unionWaitIntervals()` |
+| 5 | Noisy-loop detection with advisory next steps | Medium | Medium | Medium | Implemented: `detectNoisyLoops()` |
+
+Additional research: [JSONL streaming](https://jsonl.co/guide/jsonl-streaming), [AWS tenant isolation for agents](https://aws.amazon.com/blogs/machine-learning/implementing-tenant-isolation-using-agents-for-amazon-bedrock-in-a-multi-tenant-environment/), [OpenTelemetry logs data model](https://opentelemetry.io/docs/specs/otel/logs/data-model/), and [Flink watermarks](https://docs.confluent.io/cloud/current/flink/concepts/timely-stream-processing.html).
 
 ## Upgrade handling
 
 - Updated supported development ranges to `@types/node ^22.20.8` and `typescript ^5.9.3`; lockfile regenerated.
 - Node engine remains `>=22`; no runtime dependency was introduced.
 - Major upgrades to TypeScript 7 and `@types/node` 26 are deferred pending compatibility review, not applied blindly.
+- Second upgrade review: no supported-major updates were required; wanted versions match the lockfile. Major-version deferrals remain unchanged.
 - `npm run audit:dependencies` is available locally and in CI.
 
 ## Research sources

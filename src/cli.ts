@@ -2,10 +2,11 @@
 import { readFileSync, statSync } from 'node:fs';
 import { analyze } from './analyze.js';
 import { InvalidInputError } from './errors.js';
+import { withinJsonDepth } from './json.js';
+import { runStreamBatch } from './stream-batch.js';
 
 const MAX_INPUT_BYTES = 64 * 1024 * 1024;
 const MAX_BATCH_LINES = 10000;
-const MAX_JSON_DEPTH = 100;
 
 function writeLine(value: unknown): void {
   process.stdout.write(`${JSON.stringify(value)}\n`);
@@ -25,30 +26,6 @@ function readLimited(file: string): string {
   const stat = statSync(file);
   if (stat.isFile() && stat.size > MAX_INPUT_BYTES) throw new InvalidInputError();
   return readFileSync(file, 'utf8');
-}
-
-function withinJsonDepth(text: string): boolean {
-  let depth = 0;
-  let inString = false;
-  let escaped = false;
-  for (const char of text) {
-    if (inString) {
-      if (escaped) escaped = false;
-      else if (char === '\\') escaped = true;
-      else if (char === '"') inString = false;
-      continue;
-    }
-    if (char === '"') {
-      inString = true;
-    } else if (char === '{' || char === '[') {
-      depth += 1;
-      if (depth > MAX_JSON_DEPTH) return false;
-    } else if (char === '}' || char === ']') {
-      depth -= 1;
-      if (depth < 0) return false;
-    }
-  }
-  return true;
 }
 
 function runCheck(file: string): number {
@@ -116,4 +93,17 @@ function main(argv: string[]): number {
   return ioInternal();
 }
 
-process.exit(main(process.argv.slice(2)));
+const args = process.argv.slice(2);
+if (args.length === 3 && args[0] === 'stream-batch' && args[1] === '--input') {
+  void runStreamBatch(args[2] as string, writeLine).then(
+    (code) => {
+      process.exitCode = code;
+    },
+    () => {
+      writeLine({ error: 'IO_OR_INTERNAL' });
+      process.exitCode = 2;
+    },
+  );
+} else {
+  process.exit(main(args));
+}

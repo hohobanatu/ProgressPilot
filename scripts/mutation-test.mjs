@@ -93,6 +93,24 @@ const mutations = [
     replace: 'facts.push({ code: factCode(observation), eventIndex: observation.index + 1 });',
   },
   {
+    name: 'noisy-loop repetition threshold 3 -> 4',
+    file: 'src/noisy-loops.ts',
+    find: 'const MIN_REPETITIONS = 3;',
+    replace: 'const MIN_REPETITIONS = 4;',
+  },
+  {
+    name: 'OTel timestamp scale incorrect',
+    file: 'src/otel.ts',
+    find: 'BigInt(timestampMs) * 1000000n',
+    replace: 'BigInt(timestampMs) * 1000n',
+  },
+  {
+    name: 'wait union does not merge adjacent intervals',
+    file: 'src/wait-union.ts',
+    find: 'interval.startMs <= last.endMs',
+    replace: 'interval.startMs < last.endMs',
+  },
+  {
     name: 'interval adjacency not merged',
     file: 'src/intervals.ts',
     find: 'if (pred !== null && pred.hi + 1 >= nLo) {',

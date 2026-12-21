@@ -26,6 +26,10 @@ ProgressPilot 1.0 is an advisory engine. For read-only shadow deployment:
 6. For event-indexed evidence, call `explain()` and keep `facts` separate from
    `heuristics`. For long-running streams, use `IncrementalAnalyzer` snapshots;
    discard the instance after an invalid event. There is no cross-input state.
-7. Deferred extensions: per-task/generation/workspace/actor schema isolation,
-   explicit unknown for missing timestamps, concurrent wait interval unions, and
-   noisy-loop heuristics. Do not rely on them in shadow mode.
+7. For large JSONL exports, prefer `stream-batch --input` to keep memory bounded.
+   Use `analyzeScopes()` when task/generation/workspace/actor isolation is
+   required, `toOtelLogs()` for OpenTelemetry-shaped export, and
+   `unionWaitIntervals()` when independent wait intervals must not be double
+   counted. Unknown timestamps remain explicit `unknown` values.
+8. Deferred extensions: a full concurrent event analyzer and a multi-workspace
+   schema. Do not rely on them in shadow mode.

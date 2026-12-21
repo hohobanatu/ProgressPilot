@@ -1,8 +1,8 @@
 # ProgressPilot 1.0
 
 Portable, deterministic, offline advisory engine for coding agents. Implements the
-frozen `pp@1` event-analysis contract plus additive incremental, explanation, and
-JSONL batch APIs.
+frozen `pp@1` core plus additive incremental, explanation, batch, isolation,
+telemetry, loop-detection, and wait-union APIs.
 
 - Zero runtime dependencies; Node.js >= 22; strict TypeScript ESM.
 - No clocks, randomness, network, credentials, file contents, or I/O inside
@@ -22,37 +22,53 @@ plus a newline. Valid input exits 0, invalid input exits 3 with
 `{"error":"INVALID_INPUT"}`, and I/O or usage errors exit 2 with
 `{"error":"IO_OR_INTERNAL"}`.
 
-For shadow deployment, `batch` reads JSONL with one independent pp@1 input per
-line and emits one result per line:
+For shadow deployment, process independent JSONL records with either command:
 
 ```bash
 node dist/cli.js batch --input events.jsonl
+node dist/cli.js stream-batch --input large-events.jsonl
 ```
 
-Each output line is `{"line":N,"output":{...}}` or
-`{"line":N,"error":"INVALID_INPUT"}`. The batch exits 0 when all records are
-valid, 3 when any record is invalid, and 2 for I/O/internal failures. Empty input
-files produce no output. Input files are limited to 64 MiB, JSON nesting to 100
-levels, and batches to 10,000 records.
+Both emit `{"line":N,"output":{...}}` or `{"line":N,"error":"INVALID_INPUT"}`
+per record. `batch` loads a file capped at 64 MiB and 10,000 records;
+`stream-batch` uses bounded-memory chunked reading with a 1 MiB line limit and
+100,000-record limit. Empty input produces no output. Batch commands exit 0 when
+all records are valid, 3 when any record is invalid, and 2 for I/O/internal
+failures.
 
 ## Library API
 
 ```js
-import { analyze, explain, IncrementalAnalyzer } from 'progresspilot';
+import {
+  analyze,
+  explain,
+  IncrementalAnalyzer,
+  analyzeScopes,
+  detectNoisyLoops,
+  toOtelLogs,
+  unionWaitIntervals,
+} from 'progresspilot';
 
-const output = analyze(input); // unknown input; throws InvalidInputError
-const explained = explain(input); // output + event-indexed facts and heuristics
-
+const output = analyze(input);
+const explained = explain(input);
 const incremental = new IncrementalAnalyzer(nowMs);
 incremental.push(event);
 const current = incremental.snapshot();
 ```
 
-`IncrementalAnalyzer` retains derived state rather than event history and enforces
-configurable event/interval limits. After an `InvalidInputError`, discard the
-instance. `explain()` uses zero-based event indices; its `facts` array describes
-observed event outcomes and `heuristics` describes derived flag/action decisions.
-Declarations are emitted in `dist/index.d.ts`.
+Additional additive APIs:
+
+- `analyzeScopes()` isolates task/generation/workspace/actor scopes.
+- `detectNoisyLoops()` reports repeated read/search/poll cycles as heuristics.
+- `toOtelLogs()` exports deterministic OpenTelemetry-shaped log records without
+  an SDK dependency.
+- `unionWaitIntervals()` computes wait unions and returns explicit `unknown`
+  values for missing or ambiguous timestamps.
+
+`IncrementalAnalyzer` retains derived state rather than event history. After an
+`InvalidInputError`, discard the instance. `explain()` uses zero-based event
+indices; `facts` describes observed outcomes and `heuristics` describes derived
+decisions. Declarations are emitted in `dist/index.d.ts`.
 
 ## Development
 
@@ -70,10 +86,10 @@ covers npm and GitHub Actions updates.
 
 ## Layout
 
-- `src/` — validator, AVL interval set, shared engine, batch analyzer, incremental
-  analyzer, explanation API, and CLI.
-- `test/` — unit, witness, fixture, property, incremental, explanation, CLI, and
-  resource-limit tests.
+- `src/` — validator, AVL interval set, shared engine, incremental/explanation
+  APIs, scoped isolation, noisy-loop detection, telemetry, wait unions, and CLIs.
+- `test/` — unit, witness, fixture, property, extension, CLI, and resource-limit
+  tests.
 - `fixtures/` — deterministic labeled fixtures with paired negatives.
 - `docs/` — audit, contract interpretations, and shadow-deployment notes.
 - `scripts/` — fixture generator, benchmarks, and mutation testing.
@@ -81,6 +97,6 @@ covers npm and GitHub Actions updates.
 
 ## Scope and audit
 
-The `pp@1` core contract is unchanged. Incremental, explanation, and batch APIs
-are additive. See [the audit and prioritization](docs/AUDIT.md) for findings,
-research sources, upgrade decisions, and deferred higher-risk extensions.
+The `pp@1` core contract is unchanged. All extension APIs are additive. See
+[the audit and prioritization](docs/AUDIT.md) for findings, research sources,
+upgrade decisions, and deferred higher-risk work.

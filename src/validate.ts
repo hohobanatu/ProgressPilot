@@ -17,11 +17,11 @@ const EVENT_KEYS: Record<string, readonly string[]> = {
   finish: ['t', 'kind'],
 };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function checkKeys(obj: Record<string, unknown>, expected: readonly string[]): void {
+export function checkKeys(obj: Record<string, unknown>, expected: readonly string[]): void {
   const keys = Object.keys(obj);
   if (keys.length !== expected.length) invalid();
   for (const key of keys) {
@@ -29,7 +29,7 @@ function checkKeys(obj: Record<string, unknown>, expected: readonly string[]): v
   }
 }
 
-function checkIdentifier(value: unknown): string {
+export function checkIdentifier(value: unknown): string {
   if (typeof value !== 'string') invalid();
   if (value.length < 1 || value.length > 96) invalid();
   if (BAD_ID_CHAR.test(value)) invalid();

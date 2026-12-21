@@ -79,3 +79,19 @@ unsupported).
   results, continues after invalid records, and exits 3 if any record is invalid.
 - CLI resource limits are 64 MiB per input file, 100 JSON nesting levels, and
   10,000 JSONL records. Exceeding them is an invalid-input result (exit 3).
+
+## Second extension profile
+
+- `stream-batch` reads chunks rather than whole files. Lines are capped at 1 MiB
+  and batches at 100,000 records; oversized lines are rejected without being
+  retained in full.
+- `analyzeScopes()` accepts `pp@1-scopes@1` inputs with at most 1,000 unique
+  task/generation/workspace/actor scopes and 100,000 total events. Each scope
+  has independent analyzer state.
+- `detectNoisyLoops()` treats only read/search/poll cycles of length 1–3 repeated
+  at least three times as heuristics. Other event kinds break a cycle.
+- `toOtelLogs()` emits nanosecond timestamps as decimal strings to avoid
+  precision loss and includes fact/heuristic signal attributes.
+- `unionWaitIntervals()` merges overlapping or adjacent `[start,end)` intervals.
+  Missing or ambiguous timestamps produce `unknown` rather than inferred values;
+  `knownWaitingMs` remains available for known intervals.
