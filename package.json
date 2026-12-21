@@ -25,10 +25,11 @@
     "build:test": "tsc -p tsconfig.test.json",
     "test": "npm run build && npm run build:test && node --test \"build-test/test/*.test.js\"",
     "bench": "node scripts/bench.mjs",
-    "mutation": "node scripts/mutation-test.mjs"
+    "mutation": "node scripts/mutation-test.mjs",
+    "audit:dependencies": "npm audit"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
-    "typescript": "^5.7.2"
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
   }
 }

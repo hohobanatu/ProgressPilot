@@ -6,7 +6,7 @@ import { performance } from 'node:perf_hooks';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { analyze } from '../dist/index.js';
+import { analyze, IncrementalAnalyzer } from '../dist/index.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const artifacts = join(root, 'artifacts');
@@ -125,6 +125,29 @@ for (const [name, make] of workloads) {
     );
   }
 }
+
+// Incremental API benchmark with batch-parity verification.
+const incrementalInput = disjointInput(100000);
+const incrementalTimings = [];
+let incrementalMatchesBatch = true;
+for (let r = 0; r < runs; r += 1) {
+  const incremental = new IncrementalAnalyzer(incrementalInput.nowMs);
+  const start = performance.now();
+  for (const event of incrementalInput.events) incremental.push(event);
+  const output = incremental.snapshot();
+  incrementalTimings.push(Number((performance.now() - start).toFixed(3)));
+  incrementalMatchesBatch =
+    incrementalMatchesBatch &&
+    JSON.stringify(output) === JSON.stringify(analyze(incrementalInput));
+}
+results.incremental = {
+  workload: 'disjoint-ranges-one-file',
+  events: 100000,
+  timingsMs: incrementalTimings,
+  matchesBatch: incrementalMatchesBatch,
+  rssBytes: process.memoryUsage().rss,
+};
+console.log(`incremental disjoint n=100000: ${JSON.stringify(incrementalTimings)}`);
 
 // End-to-end CLI benchmark on the largest disjoint workload.
 const big = disjointInput(100000);

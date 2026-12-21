@@ -20,9 +20,12 @@ ProgressPilot 1.0 is an advisory engine. For read-only shadow deployment:
 4. Output is redacted by construction: only counts, enum flags/actions, and
    millisecond timings are emitted; identifiers, paths, and content never appear.
 5. Resource limits: at most 100000 events per input; line numbers up to
-   10000000. Batches are handled by invoking once per input file; there is no
-   cross-input state, so inputs are independent and safe to process concurrently.
-6. EXTENSIONS planned but not present in 1.0: incremental API with batch parity,
-   explanation codes with event indices, per-task/generation/workspace/actor
-   isolation, explicit unknown for missing timestamps, concurrent wait interval
-   unions, and noisy-loop heuristics. Do not rely on them in shadow mode.
+   10000000. CLI files are limited to 64 MiB, JSON nesting to 100 levels, and
+   JSONL batches to 10000 records. Use `node dist/cli.js batch --input <file>`
+   for independent per-line shadow analysis; each line has isolated state.
+6. For event-indexed evidence, call `explain()` and keep `facts` separate from
+   `heuristics`. For long-running streams, use `IncrementalAnalyzer` snapshots;
+   discard the instance after an invalid event. There is no cross-input state.
+7. Deferred extensions: per-task/generation/workspace/actor schema isolation,
+   explicit unknown for missing timestamps, concurrent wait interval unions, and
+   noisy-loop heuristics. Do not rely on them in shadow mode.

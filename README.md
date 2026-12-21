@@ -1,68 +1,86 @@
 # ProgressPilot 1.0
 
 Portable, deterministic, offline advisory engine for coding agents. Implements the
-frozen `pp@1` event-analysis contract: given a sequential timeline of inert,
-untrusted events, it computes waiting/active time, read coverage statistics,
-claim/verify consistency counts, investigation pressure, advisory flags, and a
-single next-action recommendation.
+frozen `pp@1` event-analysis contract plus additive incremental, explanation, and
+JSONL batch APIs.
 
 - Zero runtime dependencies; Node.js >= 22; strict TypeScript ESM.
 - No clocks, randomness, network, credentials, file contents, or I/O inside
-  analysis. Event fields are treated as inert data (prototype-like identifiers
-  are safe; all lookups use `Map`).
+  analysis. Event fields are treated as inert data.
 - MIT licensed for original work.
 
 ## Quick start
 
 ```bash
 npm ci
-npm run build          # produces dist/cli.js and dist/index.js (+ declarations)
+npm run build
 node dist/cli.js check --input event.json
 ```
 
-Input is UTF-8 JSON: `{"schema":"pp@1","nowMs":100,"events":[...]}`.
-The CLI prints exactly one compact JSON object plus a newline on stdout.
+`check` reads one UTF-8 JSON pp@1 input and prints exactly one compact JSON object
+plus a newline. Valid input exits 0, invalid input exits 3 with
+`{"error":"INVALID_INPUT"}`, and I/O or usage errors exit 2 with
+`{"error":"IO_OR_INTERNAL"}`.
 
-| Situation | Exit code | Output |
-| --- | --- | --- |
-| Valid input (including findings) | 0 | analysis result object |
-| Invalid input / malformed JSON | 3 | `{"error":"INVALID_INPUT"}` |
-| I/O or internal error, bad CLI usage | 2 | `{"error":"IO_OR_INTERNAL"}` |
+For shadow deployment, `batch` reads JSONL with one independent pp@1 input per
+line and emits one result per line:
+
+```bash
+node dist/cli.js batch --input events.jsonl
+```
+
+Each output line is `{"line":N,"output":{...}}` or
+`{"line":N,"error":"INVALID_INPUT"}`. The batch exits 0 when all records are
+valid, 3 when any record is invalid, and 2 for I/O/internal failures. Empty input
+files produce no output. Input files are limited to 64 MiB, JSON nesting to 100
+levels, and batches to 10,000 records.
 
 ## Library API
 
 ```js
-import { analyze, InvalidInputError } from 'progresspilot';
+import { analyze, explain, IncrementalAnalyzer } from 'progresspilot';
 
-const output = analyze(input); // input: unknown; throws InvalidInputError when invalid
+const output = analyze(input); // unknown input; throws InvalidInputError
+const explained = explain(input); // output + event-indexed facts and heuristics
+
+const incremental = new IncrementalAnalyzer(nowMs);
+incremental.push(event);
+const current = incremental.snapshot();
 ```
 
-`dist/index.d.ts` declares `analyze(input: unknown)` and all pp@1 types.
+`IncrementalAnalyzer` retains derived state rather than event history and enforces
+configurable event/interval limits. After an `InvalidInputError`, discard the
+instance. `explain()` uses zero-based event indices; its `facts` array describes
+observed event outcomes and `heuristics` describes derived flag/action decisions.
+Declarations are emitted in `dist/index.d.ts`.
 
 ## Development
 
 ```bash
-npm run typecheck   # strict typecheck of src + test
-npm test            # build + unit/witness/fixture/property/CLI tests
-npm run bench       # 1k/10k/100k benchmarks -> artifacts/bench-results.json
-npm run mutation    # 12 deliberate code mutations -> artifacts/mutation-results.json
-node scripts/generate-fixtures.mjs  # regenerate deterministic fixtures
+npm run typecheck
+npm test
+npm run bench
+npm run mutation
+npm run audit:dependencies
+node scripts/generate-fixtures.mjs
 ```
+
+CI runs `npm ci`, typecheck, tests, and dependency audit on Node 22. Dependabot
+covers npm and GitHub Actions updates.
 
 ## Layout
 
-- `src/` — validator, AVL-based interval set, analyzer, CLI, public API.
-- `test/` — unit tests, mandatory witnesses, seeded property tests against a
-  naive reference implementation, CLI integration tests, fixture runner.
-- `fixtures/` — deterministic labeled fixtures with paired negatives and
-  boundary cases (expected outputs hand-computed from the contract).
-- `docs/` — contract interpretation notes and read-only shadow integration notes.
-- `scripts/` — fixture generator, benchmarks, mutation testing.
-- `artifacts/` — locally generated delivery packages and evidence (not committed).
+- `src/` — validator, AVL interval set, shared engine, batch analyzer, incremental
+  analyzer, explanation API, and CLI.
+- `test/` — unit, witness, fixture, property, incremental, explanation, CLI, and
+  resource-limit tests.
+- `fixtures/` — deterministic labeled fixtures with paired negatives.
+- `docs/` — audit, contract interpretations, and shadow-deployment notes.
+- `scripts/` — fixture generator, benchmarks, and mutation testing.
+- `artifacts/` — local delivery packages and evidence; not committed.
 
-## Scope
+## Scope and audit
 
-This release delivers CORE `pp@1` only. EXTENSIONS (incremental API, explanation
-codes with event indices, multi-workspace isolation, concurrent wait unions,
-noisy-loop heuristics) are not implemented. See `docs/SPEC-NOTES.md` for
-interpretation decisions and `docs/INTEGRATION.md` for shadow-deployment notes.
+The `pp@1` core contract is unchanged. Incremental, explanation, and batch APIs
+are additive. See [the audit and prioritization](docs/AUDIT.md) for findings,
+research sources, upgrade decisions, and deferred higher-risk extensions.

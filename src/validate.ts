@@ -53,7 +53,7 @@ function checkBoolean(value: unknown): boolean {
   return value;
 }
 
-function parseEvent(raw: unknown, nowMs: number, prevT: number): PpEvent {
+export function parseEvent(raw: unknown, nowMs: number, prevT: number): PpEvent {
   if (!isRecord(raw)) invalid();
   if (typeof raw.kind !== 'string') invalid();
   const expected = EVENT_KEYS[raw.kind];

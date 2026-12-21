@@ -66,3 +66,16 @@ unsupported).
 - The interval set is a deterministic AVL tree: O(log n) per operation
   regardless of insertion order, so adversarial inputs cannot cause quadratic
   scans. Verified by seeded property tests against a naive reference.
+
+## Additive extension profile
+
+- `IncrementalAnalyzer` accepts the same event shapes and produces the same
+  `PpOutput` as batch analysis at each snapshot. Open waits are counted only in
+  the snapshot result and are not double-counted after a later `wait_end`.
+- Explanation event indices are zero-based. `facts` contains one entry per
+  event; `heuristics` contains flag transitions and the final action. Empty
+  input uses action event index `-1`.
+- `batch` treats each JSONL line as an independent input. It emits line-numbered
+  results, continues after invalid records, and exits 3 if any record is invalid.
+- CLI resource limits are 64 MiB per input file, 100 JSON nesting levels, and
+  10,000 JSONL records. Exceeding them is an invalid-input result (exit 3).
