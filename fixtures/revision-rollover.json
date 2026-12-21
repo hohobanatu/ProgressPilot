@@ -1,0 +1,49 @@
+{
+  "label": "revision-rollover",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 100,
+    "events": [
+      {
+        "t": 1,
+        "kind": "read",
+        "file": "f",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 2,
+        "kind": "read",
+        "file": "f",
+        "rev": "v2",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 3,
+        "kind": "read",
+        "file": "f",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      }
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "output": {
+      "schema": "pp@1",
+      "elapsedMs": 99,
+      "waitingMs": 0,
+      "activeMs": 99,
+      "repeatReads": 0,
+      "partialReads": 0,
+      "contradictions": 0,
+      "unsupported": 0,
+      "investigations": 3,
+      "flags": [],
+      "action": "continue"
+    }
+  }
+}

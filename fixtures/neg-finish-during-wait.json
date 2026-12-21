@@ -1,0 +1,26 @@
+{
+  "label": "neg-finish-during-wait",
+  "pair": "empty-input",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 100,
+    "events": [
+      {
+        "t": 1,
+        "kind": "wait_start",
+        "id": "a",
+        "reason": "approval"
+      },
+      {
+        "t": 2,
+        "kind": "finish"
+      }
+    ]
+  },
+  "expect": {
+    "exit": 3,
+    "output": {
+      "error": "INVALID_INPUT"
+    }
+  }
+}

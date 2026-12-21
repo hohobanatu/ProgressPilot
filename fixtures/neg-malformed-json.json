@@ -1,0 +1,11 @@
+{
+  "label": "neg-malformed-json",
+  "pair": "empty-input",
+  "raw": "{not json",
+  "expect": {
+    "exit": 3,
+    "output": {
+      "error": "INVALID_INPUT"
+    }
+  }
+}

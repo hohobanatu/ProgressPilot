@@ -1,0 +1,16 @@
+{
+  "label": "neg-extra-top-key",
+  "pair": "empty-input",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 0,
+    "events": [],
+    "extra": true
+  },
+  "expect": {
+    "exit": 3,
+    "output": {
+      "error": "INVALID_INPUT"
+    }
+  }
+}

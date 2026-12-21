@@ -1,0 +1,24 @@
+{
+  "label": "neg-bad-identifier",
+  "pair": "read-basic",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 100,
+    "events": [
+      {
+        "t": 1,
+        "kind": "read",
+        "file": "a/b",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      }
+    ]
+  },
+  "expect": {
+    "exit": 3,
+    "output": {
+      "error": "INVALID_INPUT"
+    }
+  }
+}

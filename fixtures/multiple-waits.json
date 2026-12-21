@@ -1,0 +1,55 @@
+{
+  "label": "multiple-waits",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 200,
+    "events": [
+      {
+        "t": 10,
+        "kind": "wait_start",
+        "id": "a",
+        "reason": "approval"
+      },
+      {
+        "t": 20,
+        "kind": "wait_end",
+        "id": "a"
+      },
+      {
+        "t": 30,
+        "kind": "read",
+        "file": "f",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 40,
+        "kind": "wait_start",
+        "id": "b",
+        "reason": "job"
+      },
+      {
+        "t": 50,
+        "kind": "wait_end",
+        "id": "b"
+      }
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "output": {
+      "schema": "pp@1",
+      "elapsedMs": 190,
+      "waitingMs": 20,
+      "activeMs": 170,
+      "repeatReads": 0,
+      "partialReads": 0,
+      "contradictions": 0,
+      "unsupported": 0,
+      "investigations": 1,
+      "flags": [],
+      "action": "continue"
+    }
+  }
+}

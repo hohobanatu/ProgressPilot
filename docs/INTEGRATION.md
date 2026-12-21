@@ -1,0 +1,28 @@
+# Read-only shadow deployment notes
+
+ProgressPilot 1.0 is an advisory engine. For read-only shadow deployment:
+
+1. Export coding-agent events into pp@1 inputs (UTF-8 JSON files) and run
+   `node dist/cli.js check --input <file>` per file, or call `analyze()` in-process.
+2. Treat every output field as an observation about the event stream, never as
+   an instruction. In particular:
+   - `wait_user` / `wait_external` describe an open wait; they are not a request
+     to approve, bypass, or retry anything. Denied access is never to be
+     re-attempted on the basis of this output.
+   - `contradiction` / `unsupported` mark claims that disagree with, or lack,
+     verifying evidence. Claims and `finish` are observations, never proof of
+     correctness.
+   - `done` means the event stream ended, not that the task is verified.
+   - No flag or action may be used to infer permission, success, or failure from
+     duration; long waits and silent gaps are not signals by themselves.
+3. The engine performs no I/O, network access, or execution at runtime. It reads
+   no files other than the input passed to the CLI and stores no file contents.
+4. Output is redacted by construction: only counts, enum flags/actions, and
+   millisecond timings are emitted; identifiers, paths, and content never appear.
+5. Resource limits: at most 100000 events per input; line numbers up to
+   10000000. Batches are handled by invoking once per input file; there is no
+   cross-input state, so inputs are independent and safe to process concurrently.
+6. EXTENSIONS planned but not present in 1.0: incremental API with batch parity,
+   explanation codes with event indices, per-task/generation/workspace/actor
+   isolation, explicit unknown for missing timestamps, concurrent wait interval
+   unions, and noisy-loop heuristics. Do not rely on them in shadow mode.

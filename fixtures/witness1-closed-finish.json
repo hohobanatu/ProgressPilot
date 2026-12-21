@@ -1,0 +1,40 @@
+{
+  "label": "witness1-closed-finish",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 12541000,
+    "events": [
+      {
+        "t": 0,
+        "kind": "wait_start",
+        "id": "w",
+        "reason": "approval"
+      },
+      {
+        "t": 12540000,
+        "kind": "wait_end",
+        "id": "w"
+      },
+      {
+        "t": 12541000,
+        "kind": "finish"
+      }
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "output": {
+      "schema": "pp@1",
+      "elapsedMs": 12541000,
+      "waitingMs": 12540000,
+      "activeMs": 1000,
+      "repeatReads": 0,
+      "partialReads": 0,
+      "contradictions": 0,
+      "unsupported": 0,
+      "investigations": 0,
+      "flags": [],
+      "action": "done"
+    }
+  }
+}

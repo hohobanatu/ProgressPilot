@@ -1,0 +1,24 @@
+{
+  "label": "neg-event-after-finish",
+  "pair": "empty-input",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 100,
+    "events": [
+      {
+        "t": 1,
+        "kind": "finish"
+      },
+      {
+        "t": 2,
+        "kind": "progress"
+      }
+    ]
+  },
+  "expect": {
+    "exit": 3,
+    "output": {
+      "error": "INVALID_INPUT"
+    }
+  }
+}

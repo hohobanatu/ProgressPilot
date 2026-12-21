@@ -1,0 +1,47 @@
+{
+  "label": "supported-claim",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 100,
+    "events": [
+      {
+        "t": 1,
+        "kind": "change",
+        "artifact": "a",
+        "rev": "r1"
+      },
+      {
+        "t": 2,
+        "kind": "verify",
+        "artifact": "a",
+        "rev": "r1",
+        "check": "c",
+        "pass": true
+      },
+      {
+        "t": 3,
+        "kind": "claim",
+        "artifact": "a",
+        "rev": "r1",
+        "check": "c",
+        "pass": true
+      }
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "output": {
+      "schema": "pp@1",
+      "elapsedMs": 99,
+      "waitingMs": 0,
+      "activeMs": 99,
+      "repeatReads": 0,
+      "partialReads": 0,
+      "contradictions": 0,
+      "unsupported": 0,
+      "investigations": 0,
+      "flags": [],
+      "action": "continue"
+    }
+  }
+}

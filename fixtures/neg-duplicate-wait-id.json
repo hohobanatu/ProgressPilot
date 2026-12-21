@@ -1,0 +1,33 @@
+{
+  "label": "neg-duplicate-wait-id",
+  "pair": "empty-input",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 100,
+    "events": [
+      {
+        "t": 1,
+        "kind": "wait_start",
+        "id": "a",
+        "reason": "job"
+      },
+      {
+        "t": 2,
+        "kind": "wait_end",
+        "id": "a"
+      },
+      {
+        "t": 3,
+        "kind": "wait_start",
+        "id": "a",
+        "reason": "job"
+      }
+    ]
+  },
+  "expect": {
+    "exit": 3,
+    "output": {
+      "error": "INVALID_INPUT"
+    }
+  }
+}

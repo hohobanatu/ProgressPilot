@@ -1,0 +1,49 @@
+{
+  "label": "witness4-unsupported",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 10,
+    "events": [
+      {
+        "t": 1,
+        "kind": "verify",
+        "artifact": "a",
+        "rev": "r",
+        "check": "c",
+        "pass": false
+      },
+      {
+        "t": 2,
+        "kind": "change",
+        "artifact": "a",
+        "rev": "r"
+      },
+      {
+        "t": 3,
+        "kind": "claim",
+        "artifact": "a",
+        "rev": "r",
+        "check": "c",
+        "pass": true
+      }
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "output": {
+      "schema": "pp@1",
+      "elapsedMs": 9,
+      "waitingMs": 0,
+      "activeMs": 9,
+      "repeatReads": 0,
+      "partialReads": 0,
+      "contradictions": 0,
+      "unsupported": 1,
+      "investigations": 0,
+      "flags": [
+        "unsupported"
+      ],
+      "action": "reconcile"
+    }
+  }
+}

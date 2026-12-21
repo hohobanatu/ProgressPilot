@@ -1,0 +1,24 @@
+{
+  "label": "empty-input",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 0,
+    "events": []
+  },
+  "expect": {
+    "exit": 0,
+    "output": {
+      "schema": "pp@1",
+      "elapsedMs": 0,
+      "waitingMs": 0,
+      "activeMs": 0,
+      "repeatReads": 0,
+      "partialReads": 0,
+      "contradictions": 0,
+      "unsupported": 0,
+      "investigations": 0,
+      "flags": [],
+      "action": "continue"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "label": "long-silent-gap",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 1000000,
+    "events": [
+      {
+        "t": 0,
+        "kind": "read",
+        "file": "a",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 1000000,
+        "kind": "read",
+        "file": "b",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      }
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "output": {
+      "schema": "pp@1",
+      "elapsedMs": 1000000,
+      "waitingMs": 0,
+      "activeMs": 1000000,
+      "repeatReads": 0,
+      "partialReads": 0,
+      "contradictions": 0,
+      "unsupported": 0,
+      "investigations": 2,
+      "flags": [],
+      "action": "continue"
+    }
+  }
+}

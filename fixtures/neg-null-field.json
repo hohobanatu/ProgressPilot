@@ -1,0 +1,24 @@
+{
+  "label": "neg-null-field",
+  "pair": "read-basic",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 100,
+    "events": [
+      {
+        "t": 1,
+        "kind": "read",
+        "file": "f",
+        "rev": null,
+        "lo": 1,
+        "hi": 10
+      }
+    ]
+  },
+  "expect": {
+    "exit": 3,
+    "output": {
+      "error": "INVALID_INPUT"
+    }
+  }
+}

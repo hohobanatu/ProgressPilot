@@ -1,0 +1,147 @@
+{
+  "label": "witness5-exploration-limit",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 100,
+    "events": [
+      {
+        "t": 1,
+        "kind": "read",
+        "file": "f0",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 2,
+        "kind": "read",
+        "file": "f1",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 3,
+        "kind": "read",
+        "file": "f2",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 4,
+        "kind": "read",
+        "file": "f3",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 5,
+        "kind": "read",
+        "file": "f4",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 6,
+        "kind": "read",
+        "file": "f5",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 7,
+        "kind": "read",
+        "file": "f6",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 8,
+        "kind": "read",
+        "file": "f7",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 9,
+        "kind": "read",
+        "file": "f8",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 10,
+        "kind": "read",
+        "file": "f9",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 11,
+        "kind": "read",
+        "file": "f10",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 12,
+        "kind": "read",
+        "file": "f11",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 13,
+        "kind": "read",
+        "file": "f12",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 14,
+        "kind": "read",
+        "file": "f13",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 15,
+        "kind": "read",
+        "file": "f14",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10
+      }
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "output": {
+      "schema": "pp@1",
+      "elapsedMs": 99,
+      "waitingMs": 0,
+      "activeMs": 99,
+      "repeatReads": 0,
+      "partialReads": 0,
+      "contradictions": 0,
+      "unsupported": 0,
+      "investigations": 15,
+      "flags": [
+        "exploration_limit"
+      ],
+      "action": "change_strategy"
+    }
+  }
+}
