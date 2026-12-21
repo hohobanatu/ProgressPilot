@@ -1,0 +1,31 @@
+{
+  "label": "witness1-open-approval",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 12540000,
+    "events": [
+      {
+        "t": 0,
+        "kind": "wait_start",
+        "id": "w",
+        "reason": "approval"
+      }
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "output": {
+      "schema": "pp@1",
+      "elapsedMs": 12540000,
+      "waitingMs": 12540000,
+      "activeMs": 0,
+      "repeatReads": 0,
+      "partialReads": 0,
+      "contradictions": 0,
+      "unsupported": 0,
+      "investigations": 0,
+      "flags": [],
+      "action": "wait_user"
+    }
+  }
+}

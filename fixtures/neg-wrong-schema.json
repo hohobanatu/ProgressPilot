@@ -1,0 +1,15 @@
+{
+  "label": "neg-wrong-schema",
+  "pair": "empty-input",
+  "input": {
+    "schema": "pp@2",
+    "nowMs": 100,
+    "events": []
+  },
+  "expect": {
+    "exit": 3,
+    "output": {
+      "error": "INVALID_INPUT"
+    }
+  }
+}

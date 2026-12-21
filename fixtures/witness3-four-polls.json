@@ -1,0 +1,51 @@
+{
+  "label": "witness3-four-polls",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 10,
+    "events": [
+      {
+        "t": 1,
+        "kind": "poll",
+        "job": "j",
+        "state": "running"
+      },
+      {
+        "t": 2,
+        "kind": "poll",
+        "job": "j",
+        "state": "running"
+      },
+      {
+        "t": 3,
+        "kind": "poll",
+        "job": "j",
+        "state": "running"
+      },
+      {
+        "t": 4,
+        "kind": "poll",
+        "job": "j",
+        "state": "running"
+      }
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "output": {
+      "schema": "pp@1",
+      "elapsedMs": 9,
+      "waitingMs": 0,
+      "activeMs": 9,
+      "repeatReads": 0,
+      "partialReads": 0,
+      "contradictions": 0,
+      "unsupported": 0,
+      "investigations": 3,
+      "flags": [
+        "excessive_polling"
+      ],
+      "action": "await_event"
+    }
+  }
+}

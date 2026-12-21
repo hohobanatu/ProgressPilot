@@ -1,0 +1,35 @@
+{
+  "name": "progresspilot",
+  "version": "1.0.0",
+  "description": "Portable, deterministic, offline advisory engine for coding agents (pp@1)",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "progresspilot": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build:test": "tsc -p tsconfig.test.json",
+    "test": "npm run build && npm run build:test && node --test \"build-test/test/*.test.js\"",
+    "bench": "node scripts/bench.mjs",
+    "mutation": "node scripts/mutation-test.mjs",
+    "audit:dependencies": "npm audit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

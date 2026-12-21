@@ -1,0 +1,22 @@
+{
+  "label": "neg-unknown-reason",
+  "pair": "empty-input",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 100,
+    "events": [
+      {
+        "t": 1,
+        "kind": "wait_start",
+        "id": "w",
+        "reason": "later"
+      }
+    ]
+  },
+  "expect": {
+    "exit": 3,
+    "output": {
+      "error": "INVALID_INPUT"
+    }
+  }
+}

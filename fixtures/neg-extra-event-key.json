@@ -1,0 +1,25 @@
+{
+  "label": "neg-extra-event-key",
+  "pair": "read-basic",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 100,
+    "events": [
+      {
+        "t": 1,
+        "kind": "read",
+        "file": "f",
+        "rev": "v1",
+        "lo": 1,
+        "hi": 10,
+        "extra": 1
+      }
+    ]
+  },
+  "expect": {
+    "exit": 3,
+    "output": {
+      "error": "INVALID_INPUT"
+    }
+  }
+}

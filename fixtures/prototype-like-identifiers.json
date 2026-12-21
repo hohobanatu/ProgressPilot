@@ -1,0 +1,53 @@
+{
+  "label": "prototype-like-identifiers",
+  "input": {
+    "schema": "pp@1",
+    "nowMs": 100,
+    "events": [
+      {
+        "t": 1,
+        "kind": "read",
+        "file": "__proto__",
+        "rev": "constructor",
+        "lo": 1,
+        "hi": 10
+      },
+      {
+        "t": 2,
+        "kind": "poll",
+        "job": "prototype",
+        "state": "hasOwnProperty"
+      },
+      {
+        "t": 3,
+        "kind": "change",
+        "artifact": "__proto__",
+        "rev": "constructor"
+      },
+      {
+        "t": 4,
+        "kind": "read",
+        "file": "__proto__",
+        "rev": "constructor",
+        "lo": 1,
+        "hi": 10
+      }
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "output": {
+      "schema": "pp@1",
+      "elapsedMs": 99,
+      "waitingMs": 0,
+      "activeMs": 99,
+      "repeatReads": 0,
+      "partialReads": 0,
+      "contradictions": 0,
+      "unsupported": 0,
+      "investigations": 1,
+      "flags": [],
+      "action": "continue"
+    }
+  }
+}
